@@ -25,42 +25,6 @@
     .month-title-text { display: inline-block; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; color: #000000; letter-spacing: 4px; padding: 8px 32px; border-bottom: 4px solid #4361ee; font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif; }
 
     .grid-scroll { overflow: auto; max-height: 78vh; border-radius: 14px; border: 1px solid #e0d5b5; background: #fffdf6; box-shadow: 0 5px 20px rgba(0,0,0,0.08); }
-    .schedule-grid { border-collapse: separate; border-spacing: 0; background: #fffdf6; }
-    .schedule-grid th, .schedule-grid td { border-right: 1px solid #ece2cc; border-bottom: 1px solid #ece2cc; box-sizing: border-box; font-weight: normal; color: #000000; }
-    .schedule-grid .row-label { position: sticky; left: 0; z-index: 3; width: 132px; min-width: 132px; max-width: 132px; background: #fff3d6; text-align: center; padding: 6px 6px; border-right: 2px solid #d9c9a3; color: #000000; }
-    .schedule-grid thead th { position: sticky; background: #4361ee; color: #000000; font-weight: 700; font-size: 13px; height: 32px; padding: 0 4px; text-align: center; z-index: 2; border-right: 1px solid #5c76f0; border-bottom: 1px solid #5c76f0; }
-    .schedule-grid thead tr:nth-child(1) th { top: 0; }
-    .schedule-grid thead tr:nth-child(2) th { top: 33px; }
-    .schedule-grid thead th.row-label { z-index: 6; background: #3451d1; border-right: 2px solid #24399c; color: #000000; }
-    .schedule-grid thead th.weekend { background: #e0533c; color: #000000; }
-    .schedule-grid thead th.row-label.weekend { background: #b53f2c; color: #000000; }
-
-    .schedule-grid tbody td, .schedule-grid tbody th { height: 46px; vertical-align: top; }
-    .date-cell-col { width: 76px; min-width: 76px; max-width: 76px; }
-    .shift-cell { width: 76px; min-width: 76px; max-width: 76px; padding: 2px; }
-    .schedule-grid tbody th.shift-label { padding: 4px 3px; line-height: 1.15; }
-    .shift-code { font-weight: 800; font-size: 13px; color: #000000; }
-    .shift-time { font-size: 9.5px; color: #000000; letter-spacing: -0.2px; }
-
-    .section-row th.row-label { background: #ffd97d; font-weight: 800; font-size: 13px; color: #000000; text-align: center; padding: 6px 4px; }
-    .section-cell { background: #fff7e0; font-size: 12px; color: #000000; padding: 6px 12px; text-align: left; font-weight: 600; }
-
-    .name-list { display: flex; flex-direction: column; gap: 1px; }
-    .name-chip { display: block; font-size: 11px; line-height: 1.35; padding: 1px 3px; border-radius: 5px; background: rgba(255,255,255,0.82); border: 1px solid rgba(0,0,0,0.06); cursor: pointer; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: all 0.15s; color: #000000; font-weight: 600; }
-    .name-chip:hover { background: #4361ee; color: #ffffff; transform: scale(1.05); }
-    .name-chip.has-warning { background: #ffe3e3; border: 1px solid #d32f2f; color: #000000; }
-    .name-chip.has-warning:hover { background: #d32f2f; color: #ffffff; }
-    .name-chip.has-note::after { content: ''; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: #ff9800; margin-left: 2px; vertical-align: middle; }
-    .acting-mini { font-size: 8px; background: #ff9800; color: #ffffff; border-radius: 6px; padding: 0 3px; margin-left: 2px; vertical-align: middle; }
-    .leader-mini { font-size: 8px; background: linear-gradient(135deg, #d4af37, #b8860b); color: #ffffff; border-radius: 6px; padding: 0 3px; margin-left: 2px; vertical-align: middle; box-shadow: 0 0 0 1px rgba(255,255,255,0.5) inset; }
-
-    .color-tag { display: inline-block; font-size: 8px; font-weight: 800; line-height: 1; padding: 1px 3px; border-radius: 3px; margin-left: 2px; vertical-align: middle; color: #ffffff; border: 1px solid rgba(0,0,0,0.15); font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif; }
-    .color-tag.color-yellow { background: #e6b800; }
-    .color-tag.color-green  { background: #6faa32; }
-    .color-tag.color-blue   { background: #b84fa8; }
-    .color-tag.color-red    { background: #e74c3c; }
-
-    .today-col { box-shadow: inset 0 0 0 2px #ff6b6b; }
 
     .toolbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 18px; }
     .toolbar .btn { border-radius: 10px; font-weight: 600; }
@@ -68,45 +32,44 @@
     .upload-collapsed-bar { text-align: center; padding: 6px 12px 10px 12px; }
     .upload-collapsed-bar .btn { border-radius: 20px; font-weight: 600; font-size: 0.85rem; }
 
-    .color-settings-section { background-color: #fdf8e7; border-radius: 15px; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); margin-bottom: 25px; display: none; }
-    .color-setting-item { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 12px 15px; margin-bottom: 8px; background-color: #fff9ef; border-radius: 8px; }
-    .shift-label2 { min-width: 55px; font-weight: 700; color: #000000; }
-    .time-label { flex: 2; font-size: 0.85rem; color: #000000; }
-    .color-preview { width: 40px; height: 40px; border-radius: 6px; border: 2px solid #ddd; cursor: pointer; }
-    .color-input-group { display: flex; gap: 8px; }
-    .color-input { width: 65px; text-align: center; background-color: #fff; color: #000000; }
-
     .copy-notification, .download-notification { position: fixed; bottom: 30px; right: 30px; background-color: #28a745; color: white; padding: 12px 20px; border-radius: 10px; z-index: 1000; opacity: 0; transform: translateY(20px); transition: all 0.3s; }
     .copy-notification.show, .download-notification.show { opacity: 1; transform: translateY(0); }
 
     .modal-content { background-color: #fdf8e7; color: #000000; }
     .modal-header, .modal-footer { border-color: #e0d5b5; }
-    .shift-option-btn { margin: 4px; padding: 6px 12px; background-color: #fff; color: #000000; }
     .modal-note-input { width: 100%; margin-top: 15px; padding: 8px; border-radius: 8px; border: 1px solid #ccc; background-color: #fff9ef; color: #000000; }
 
     .feature-note { background-color: #fff3cd; border-left: 4px solid #ffc107; padding: 10px 15px; border-radius: 8px; margin-bottom: 15px; font-size: 0.85rem; color: #000000; }
 
+    /* ===== 預覽表格 ===== */
     .excel-preview-table { width: 100%; border-collapse: collapse; font-size: 12px; background: #ffffff; }
     .excel-preview-table th, .excel-preview-table td { border: 1px solid #d0c8b0; padding: 2px 4px; text-align: center; vertical-align: middle; white-space: nowrap; color: #000000; }
     .excel-preview-table th { background: #e9e2d0; font-weight: 700; }
     .excel-preview-table .corner-cell { background: #d9d0b8; }
-    .excel-preview-table .name-col { background: #f5f0e0; font-weight: 700; position: sticky; left: 0; z-index: 2; }
-    .excel-preview-table .name-col2 { background: #f5f0e0; font-weight: 700; position: sticky; left: 90px; z-index: 2; }
+    .excel-preview-table .name-col { background: #f5f0e0; font-weight: 700; position: sticky; left: 0; z-index: 2; cursor: pointer; }
+    .excel-preview-table .name-col:hover { background: #ffe082; }
     .excel-preview-table td.editable-cell { cursor: pointer; }
     .excel-preview-table td.editable-cell:hover { background: #e8f0fe; }
     .excel-preview-table td.offsite-cell { background: #ffcdd2; font-weight: 800; color: #000000; }
     .excel-preview-table td.feng-cell { background: #ff0000; color: #000000; font-weight: 800; }
+    .excel-preview-table td.shift-change-yellow { background: #fff176; font-weight: 800; color: #000000; cursor: help; }
+    .excel-preview-table td.k5k6-lightpurple { background: #e1bee7; font-weight: 800; color: #000000; }
     .excel-preview-table .date-header { background: #c5cae9; }
     .excel-preview-table .dow-header { background: #b0bec5; }
 
+    /* ===== 紅色粗線區隔 ===== */
+    tr.group-divider td { border-top: 5px solid #e53935 !important; }
+
+    /* ===== 單人放大檢視 ===== */
+    .single-person-view { display: none; }
+    .single-person-view .excel-preview-table { font-size: 15px; }
+    .single-person-view .excel-preview-table th, .single-person-view .excel-preview-table td { padding: 6px 8px; }
+    .single-person-view .excel-preview-table .name-col { font-size: 16px; }
+    .back-btn-bar { text-align: center; margin-bottom: 16px; }
+
     @media (max-width: 768px) {
-        .schedule-grid .row-label { width: 96px; min-width: 96px; max-width: 96px; font-size: 11px; }
-        .date-cell-col, .shift-cell { width: 62px; min-width: 62px; max-width: 62px; }
-        .name-chip { font-size: 10px; }
-        .shift-code { font-size: 11px; }
-        .shift-time { font-size: 8px; }
+        .excel-preview-table { font-size: 10px; }
         .month-title-text { letter-spacing: 2px; padding: 6px 16px; }
-        .color-tag { font-size: 7px; padding: 0 2px; }
     }
 </style>
 </head>
@@ -121,9 +84,16 @@
     <div class="feature-note">
         <i class="bi bi-info-circle-fill text-warning"></i> <strong>功能說明：</strong><br>
         • 上傳 Excel 班表後，以表格預覽所有內容，可直接點擊儲存格編輯。<br>
-        • <strong>外站自動轉 F</strong>：若儲存格內容包含 GMP/4、SZX、CTS、KMQ、CKG、PVG/3、PVG/1、XMN 任一文字，自動將該格改為 <strong>F</strong> 並以紅色背景標示。<br>
-        • <strong>馮一民特殊處理</strong>：若人員為「馮一民」且班別為「A」，自動改為「M3」並以紅色背景標示。<br>
-        • 所有文字顏色統一為黑色。
+        • <strong>外站自動轉 F</strong>：GMP/4、SZX、CTS、KMQ、CKG、PVG/3、PVG/1、XMN → F（紅底）。<br>
+        • <strong>馮一民特殊處理</strong>：班別 A → M3（紅底）。<br>
+        • <strong>文字後面的「.」自動去除</strong>（例如 M. → M、K2. → K2）。<br>
+        • <strong>A → AL</strong>。<br>
+        • <strong>M、K0 後遇福或 L → D</strong>（黃底，滑鼠移入顯示原班表）。<br>
+        • <strong>喪 → D</strong>、<strong>主管訓練 → D</strong>（黃底，滑鼠移入顯示原班表）。<br>
+        • <strong>K5、K6 後遇 A、福、L</strong> → 淺紫底。<br>
+        • <strong>點擊人名</strong> → 單獨放大該人員班表。<br>
+        • <strong>第 10 個姓名之後</strong>：若第一天為 K5 或 K6，則該員下方以紅色粗線區隔（中晚班群組）。<br>
+        • 所有文字顏色為黑色。
     </div>
 
     <div class="card" id="uploadCard">
@@ -162,12 +132,24 @@
             <span class="month-title-text" id="monthTitle"></span>
         </div>
 
-        <div class="grid-scroll" id="gridScroll">
-            <div id="gridContainer"></div>
+        <!-- 多人總表 -->
+        <div id="multiPersonView">
+            <div class="grid-scroll" id="gridScroll">
+                <div id="gridContainer"></div>
+            </div>
+            <div class="text-muted mt-2" style="font-size:0.8rem;">
+                <i class="bi bi-info-circle"></i> 表格可左右、上下捲動；點擊儲存格可直接編輯。點擊<strong>人名</strong>可單獨放大檢視該人員班表。
+            </div>
         </div>
 
-        <div class="text-muted mt-2" style="font-size:0.8rem;">
-            <i class="bi bi-info-circle"></i> 表格可左右、上下捲動；點擊儲存格可直接編輯內容。紅色背景代表外站或馮一民特殊班別。
+        <!-- 單人放大檢視 -->
+        <div class="single-person-view" id="singlePersonView">
+            <div class="back-btn-bar">
+                <button class="btn btn-outline-primary" id="backToMultiBtn"><i class="bi bi-arrow-left"></i> 返回全部人員</button>
+            </div>
+            <div class="grid-scroll" id="singleGridScroll">
+                <div id="singleGridContainer"></div>
+            </div>
         </div>
     </div>
 </div>
@@ -176,31 +158,22 @@
 <div class="download-notification" id="downloadNotification"><i class="bi bi-check-circle"></i> 生成中...</div>
 
 <script>
-/* ===================== 外站清單 ===================== */
+/* ===================== 常數 ===================== */
 const OFFSITE_KEYWORDS = ['GMP/4', 'SZX', 'CTS', 'KMQ', 'CKG', 'PVG/3', 'PVG/1', 'XMN'];
-
-/* ===================== 班型定義（與原版相同，用於顯示） ===================== */
-const shiftDescriptions = {
-    'K0': '05:00~13:00', 'M': '05:30~13:30', 'M1': '06:00~14:00', 'M2': '06:30~14:30', 'M3': '07:00~15:00',
-    'D': '08:00~16:00', 'D4': '08:00~16:30', 'D5': '09:00~17:00', 'D2': '10:00~18:00', 'D6': '12:00~20:00',
-    'K1': '13:30~21:30', 'K2': '14:00~22:00', 'K3': '18:00~02:00', 'K4': '19:00~03:00',
-    'K5': '21:00~05:00', 'K6': '22:00~06:00',
-    'N1': '14:30~22:30', 'N2': '22:30~06:30', 'N3': '15:00~23:00', 'N': '16:00~24:00',
-    'T2': '訓練 22:30~06:30', 'T3': '訓練 08:00~16:00',
-    'Z': '例休日', 'R': '休假日', 'GBL': '國定補休', 'L': '國內補休', 'A': '特休假', '公': '公假', '福': '福利假', '體檢': '體檢假'
-};
-const holidayShifts = ['Z','R','GBL','L','A','公','福','體檢'];
 const DOW_CN = ['日','一','二','三','四','五','六'];
 
-/* ===================== 原始資料儲存 ===================== */
-let rawRows = [];          // 原始二維陣列（含所有列）
-let dateCols = [];         // 日期對應的欄位索引
-let allDates = [];         // 日期數字
+/* ===================== 全域資料 ===================== */
+let rawRows = [];
+let dateCols = [];
+let allDates = [];
 let scheduleYear, scheduleMonth;
 let fileNameGlobal = '';
-let personNameToRowIndex = {};  // 人名 → 在 rawRows 中的索引
+let personNameToRowIndex = {};
+let sortedNamesGlobal = [];
+let globalSpecialCells = new Map();   // key: `${name}_${col}` → { offsite, feng, yellow, purple, origText }
+let currentSinglePerson = null;
 
-/* ===================== 顏色輔助（全部強制黑色文字） ===================== */
+/* ===================== 工具函式 ===================== */
 function escapeHtml(str) {
     if (str === undefined || str === null) return '';
     return String(str).replace(/[&<>"]/g, function (m) {
@@ -212,137 +185,10 @@ function escapeHtml(str) {
     });
 }
 
-/* ===================== 外站 / 馮一民 轉換邏輯 ===================== */
 function isOffsite(text) {
     if (!text) return false;
     const s = String(text).trim();
     return OFFSITE_KEYWORDS.some(kw => s.includes(kw));
-}
-
-function applySpecialRules(rawValue, personName) {
-    let val = String(rawValue === undefined || rawValue === null ? '' : rawValue).trim();
-    let isOff = isOffsite(val);
-    let isFengA = (personName === '馮一民' && val === 'A');
-
-    if (isOff) {
-        return { value: 'F', offsite: true, feng: false };
-    }
-    if (isFengA) {
-        return { value: 'M3', offsite: false, feng: true };
-    }
-    return { value: val, offsite: false, feng: false };
-}
-
-/* ===================== 解析 Excel ===================== */
-function parseWorkbook(workbook, fileName) {
-    fileNameGlobal = fileName;
-    const sheet = workbook.Sheets[workbook.SheetNames[0]];
-    let json = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '', raw: false });
-
-    // 解析年月
-    scheduleYear = new Date().getFullYear();
-    scheduleMonth = new Date().getMonth() + 1;
-    let fileMatch = String(fileName).match(/(\d{4})\s*年\s*(\d{1,2})\s*月/);
-    if (fileMatch) {
-        scheduleYear = parseInt(fileMatch[1]);
-        scheduleMonth = parseInt(fileMatch[2]);
-    } else {
-        let topLeft = json[0] ? (json[0][0] || '') : '';
-        let match = String(topLeft).match(/(\d{4})\s*年\s*(\d{1,2})\s*月/);
-        if (match) { scheduleYear = parseInt(match[1]); scheduleMonth = parseInt(match[2]); }
-    }
-
-    // 尋找日期列（含 1~31 數字最多的一列）
-    let dateRowIdx = 1;
-    let maxCount = 0;
-    for (let i = 0; i < Math.min(15, json.length); i++) {
-        let row = json[i];
-        if (!row) continue;
-        let cnt = row.filter(c => {
-            const n = Number(c);
-            return !isNaN(n) && n >= 1 && n <= 31 && Number.isInteger(n);
-        }).length;
-        if (cnt > maxCount) { maxCount = cnt; dateRowIdx = i; }
-    }
-
-    // 抓取日期欄位
-    let dateRow = json[dateRowIdx] || [];
-    dateCols = [];
-    allDates = [];
-    for (let c = 0; c < dateRow.length; c++) {
-        let n = Number(dateRow[c]);
-        if (!isNaN(n) && n >= 1 && n <= 31 && Number.isInteger(n)) {
-            // 避免重複（若同一欄有多個日期，取第一個）
-            if (!allDates.includes(n)) {
-                dateCols.push(c);
-                allDates.push(n);
-            }
-        }
-    }
-    if (allDates.length === 0) {
-        // 若找不到日期列，嘗試從第 3 欄開始每欄都是日期（常見格式）
-        for (let c = 2; c < 35; c++) {
-            let v = dateRow[c];
-            if (v !== undefined && v !== '') {
-                let n = Number(v);
-                if (!isNaN(n) && n >= 1 && n <= 31) {
-                    dateCols.push(c);
-                    allDates.push(n);
-                }
-            }
-        }
-    }
-    // 如果還是空，強制 1~31
-    if (allDates.length === 0) {
-        for (let d = 1; d <= 31; d++) {
-            allDates.push(d);
-            dateCols.push(2 + d); // 假設從第 3 欄開始
-        }
-    }
-
-    // 建立人名 → 列索引（從日期列下一列開始尋找）
-    personNameToRowIndex = {};
-    rawRows = json.map(row => row.slice()); // 複製原始資料
-
-    // 找出人員列：從日期列下一列開始，跳過空白列，取 C 欄（索引 2）為姓名
-    let startRow = dateRowIdx + 1;
-    for (let r = startRow; r < rawRows.length; r++) {
-        let row = rawRows[r];
-        if (!row) continue;
-        let name = row[2] ? String(row[2]).trim() : '';
-        if (name && isValidPersonName(name)) {
-            // 若重複，後面覆蓋前面（但通常不會）
-            personNameToRowIndex[name] = r;
-        }
-    }
-
-    // 套用特殊規則到 rawRows（直接在原始資料上修改）
-    for (let name in personNameToRowIndex) {
-        let r = personNameToRowIndex[name];
-        for (let i = 0; i < dateCols.length; i++) {
-            let col = dateCols[i];
-            let rawVal = rawRows[r][col];
-            let { value } = applySpecialRules(rawVal, name);
-            // 僅在有值或符合外站/馮一民時寫入
-            if (value !== '' || isOffsite(rawVal) || (name === '馮一民' && String(rawVal).trim() === 'A')) {
-                rawRows[r][col] = value;
-            }
-        }
-    }
-
-    // 檢查是否有資料
-    let hasAny = false;
-    for (let name in personNameToRowIndex) {
-        let r = personNameToRowIndex[name];
-        for (let i = 0; i < dateCols.length; i++) {
-            if (String(rawRows[r][dateCols[i]] || '').trim() !== '') { hasAny = true; break; }
-        }
-        if (hasAny) break;
-    }
-    if (!hasAny) { showError('無有效班表資料'); return; }
-
-    hideLoading();
-    renderPreviewTable();
 }
 
 function isValidPersonName(name) {
@@ -358,129 +204,78 @@ function isValidPersonName(name) {
     return true;
 }
 
-/* ===================== 渲染預覽表格 ===================== */
-function renderPreviewTable() {
-    const container = document.getElementById('gridContainer');
-    if (!container) return;
-    if (!rawRows.length || !dateCols.length) { container.innerHTML = ''; return; }
+/* ===================== 特殊規則轉換（單一儲存格） ===================== */
+function transformCellValue(rawVal, personName) {
+    // 回傳 { value, flags }
+    let val = String(rawVal === undefined || rawVal === null ? '' : rawVal).trim();
+    let flags = { offsite: false, feng: false, yellow: false, purple: false, origText: val };
 
-    const today = new Date();
-    let html = '<table class="excel-preview-table">';
+    if (val === '') return { value: '', flags };
 
-    // === 表頭第 1 列：星期 ===
-    html += '<thead>';
-    html += '<tr>';
-    html += '<th class="corner-cell" rowspan="2">姓名</th>';  // 合併兩列
-    // 若有職稱欄，可考慮增加，但此處簡單用姓名欄
-    for (let i = 0; i < allDates.length; i++) {
-        const d = allDates[i];
-        const dow = new Date(scheduleYear, scheduleMonth - 1, d).getDay();
-        const isToday = (scheduleYear === today.getFullYear() && scheduleMonth === today.getMonth() + 1 && d === today.getDate());
-        html += `<th class="dow-header${isToday ? ' today-col' : ''}">${DOW_CN[dow]}</th>`;
-    }
-    html += '</tr>';
+    // 1. 去除文字後面的「.」
+    val = val.replace(/\.+$/, '');
 
-    // === 表頭第 2 列：日期 ===
-    html += '<tr>';
-    for (let i = 0; i < allDates.length; i++) {
-        const d = allDates[i];
-        const isToday = (scheduleYear === today.getFullYear() && scheduleMonth === today.getMonth() + 1 && d === today.getDate());
-        html += `<th class="date-header${isToday ? ' today-col' : ''}">${d}</th>`;
-    }
-    html += '</tr>';
-    html += '</thead><tbody>';
-
-    // === 資料列 ===
-    // 為了讓順序與原始相同，依原始列索引排序
-    let sortedNames = Object.keys(personNameToRowIndex).sort((a, b) => personNameToRowIndex[a] - personNameToRowIndex[b]);
-
-    for (let name of sortedNames) {
-        const r = personNameToRowIndex[name];
-        const isFeng = (name === '馮一民');
-        html += '<tr>';
-        html += `<td class="name-col">${escapeHtml(name)}${isFeng ? ' 👤' : ''}</td>`;
-        for (let i = 0; i < dateCols.length; i++) {
-            const col = dateCols[i];
-            const rawVal = rawRows[r][col];
-            let displayVal = String(rawVal === undefined || rawVal === null ? '' : rawVal).trim();
-            const isOff = isOffsite(displayVal);
-            const isFengA = (isFeng && displayVal === 'M3'); // 已經轉換過，但原始可能是 A
-
-            // 判斷是否為特殊格（外站或馮一民 A→M3）
-            // 注意：rawRows 已經過轉換，所以外站顯示 F，馮一民顯示 M3
-            // 但我們需要知道「原始」是否為外站或馮一民A，以決定紅色背景
-            // 重新檢查原始資料（原始檔案中該格的值）
-            // 但 rawRows 已被修改，所以需要另一個方式：在轉換時記錄標記
-            // 簡易做法：若顯示值為 'F' 且原始檔案該格含外站關鍵字（但已被轉成 F），
-            // 或者馮一民且顯示為 M3 但原始為 A。
-            // 由於我們已經改寫了 rawRows，這裡直接根據「顯示值」判斷：
-            // - 外站：顯示值為 F（且原始確實有外站，但已被改寫）→ 用 extra 標記
-            // 為了準確，我們使用一個隱藏屬性或重新讀取？太麻煩。
-            // 改用：在轉換時，若 offsite 或 feng，在 rawRows 同時記錄一個標記陣列。
-            // 但為了簡單，這裡用另一個方式：在套用規則時，順便記錄 specialCells。
-            // 我們在 parseWorkbook 中建立一個 Set 記錄特殊儲存格。
-            // 但為了避免大改，這裡直接根據顯示值與人員判斷：
-            // 若顯示值為 'F' → 可能是外站
-            // 若人員為馮一民且顯示為 'M3' 且原始檔案該格為 'A'（但已被改）→ 無法得知
-            // 因此需要額外記錄。
-            // 下面會用 globalSpecialCells 來處理。
-            const key = `${name}_${col}`;
-            const specialInfo = globalSpecialCells.get(key) || {};
-            const isSpecial = specialInfo.offsite || specialInfo.feng;
-            const isFengSpecial = specialInfo.feng;
-
-            let cellClass = 'editable-cell';
-            if (isSpecial) cellClass += isFengSpecial ? ' feng-cell' : ' offsite-cell';
-
-            // 顯示值：若原本為空白但被轉成 F？不，只有原本有值才轉
-            // 若顯示值為空，顯示空白
-            html += `<td class="${cellClass}" data-name="${escapeHtml(name)}" data-col="${col}" data-date="${allDates[i]}">${escapeHtml(displayVal)}</td>`;
-        }
-        html += '</tr>';
+    // 2. 馮一民 A → M3 (紅色)
+    if (personName === '馮一民' && val === 'A') {
+        flags.feng = true;
+        flags.origText = val;
+        return { value: 'M3', flags };
     }
 
-    html += '</tbody></table>';
-    container.innerHTML = html;
-
-    // 標題
-    const titleEl = document.getElementById('monthTitle');
-    const titleBar = document.getElementById('monthTitleBar');
-    if (titleEl && titleBar) {
-        titleEl.textContent = `${scheduleYear}年${String(scheduleMonth).padStart(2, '0')}月班表`;
-        titleBar.style.display = 'block';
+    // 3. A → AL (但要先確認不是馮一民，上面已處理)
+    if (val === 'A') {
+        val = 'AL';
     }
 
-    // 綁定點擊編輯
-    container.querySelectorAll('td.editable-cell').forEach(td => {
-        td.addEventListener('click', function () {
-            const name = this.dataset.name;
-            const col = parseInt(this.dataset.col);
-            const date = this.dataset.date;
-            openEditModal(name, col, date, this.textContent.trim());
-        });
-    });
+    // 4. 外站關鍵字 → F (紅色)
+    if (isOffsite(val)) {
+        flags.offsite = true;
+        flags.origText = val;
+        return { value: 'F', flags };
+    }
+
+    // 5. 喪 → D (黃色)
+    if (val === '喪') {
+        flags.yellow = true;
+        flags.origText = val;
+        return { value: 'D', flags };
+    }
+
+    // 6. 主管訓練 → D (黃色)
+    if (val === '主管訓練') {
+        flags.yellow = true;
+        flags.origText = val;
+        return { value: 'D', flags };
+    }
+
+    // 7. M、K0 後面遇到 福 或 L → D (黃色)
+    //    表示原始字串為 "M福"、"ML"、"K0福"、"K0L" 等
+    let mYellow = val.match(/^(M|K0)(福|L)$/);
+    if (mYellow) {
+        flags.yellow = true;
+        flags.origText = val;
+        return { value: 'D', flags };
+    }
+
+    // 8. K5、K6 後面遇到 A、福、L → 淺紫色
+    let mPurple = val.match(/^(K5|K6)(A|福|L)$/);
+    if (mPurple) {
+        flags.purple = true;
+        flags.origText = val;
+        return { value: val, flags };
+    }
+
+    return { value: val, flags };
 }
 
-/* ===================== 特殊儲存格記錄 ===================== */
-let globalSpecialCells = new Map(); // key: `name_col` → { offsite, feng }
-
-// 在 parseWorkbook 中重置
-function resetSpecialCells() {
+/* ===================== 解析 Excel ===================== */
+function parseWorkbook(workbook, fileName) {
     globalSpecialCells = new Map();
-}
-
-// 修改 parseWorkbook 中的轉換迴圈，加入記錄
-// 由於上面已經寫了 parseWorkbook 函數，這裡直接覆寫整個函數
-// 為了避免重複，我們重新定義 parseWorkbook（完整版）
-
-const originalParseWorkbook = parseWorkbook;
-parseWorkbook = function(workbook, fileName) {
-    resetSpecialCells();
     fileNameGlobal = fileName;
     const sheet = workbook.Sheets[workbook.SheetNames[0]];
     let json = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '', raw: false });
 
-    // 解析年月
+    // 年月
     scheduleYear = new Date().getFullYear();
     scheduleMonth = new Date().getMonth() + 1;
     let fileMatch = String(fileName).match(/(\d{4})\s*年\s*(\d{1,2})\s*月/);
@@ -506,7 +301,6 @@ parseWorkbook = function(workbook, fileName) {
         if (cnt > maxCount) { maxCount = cnt; dateRowIdx = i; }
     }
 
-    // 抓取日期欄位
     let dateRow = json[dateRowIdx] || [];
     dateCols = [];
     allDates = [];
@@ -538,22 +332,26 @@ parseWorkbook = function(workbook, fileName) {
         }
     }
 
-    // 建立人名 → 列索引
+    // 人員列
     personNameToRowIndex = {};
     rawRows = json.map(row => row.slice());
-
     let startRow = dateRowIdx + 1;
     for (let r = startRow; r < rawRows.length; r++) {
         let row = rawRows[r];
         if (!row) continue;
         let name = row[2] ? String(row[2]).trim() : '';
         if (name && isValidPersonName(name)) {
-            personNameToRowIndex[name] = r;
+            if (!personNameToRowIndex.hasOwnProperty(name)) {
+                personNameToRowIndex[name] = r;
+            }
         }
     }
 
-    // 套用特殊規則並記錄特殊格
-    for (let name in personNameToRowIndex) {
+    // 依原始順序排序
+    sortedNamesGlobal = Object.keys(personNameToRowIndex).sort((a, b) => personNameToRowIndex[a] - personNameToRowIndex[b]);
+
+    // 套用所有特殊規則
+    for (let name of sortedNamesGlobal) {
         let r = personNameToRowIndex[name];
         for (let i = 0; i < dateCols.length; i++) {
             let col = dateCols[i];
@@ -562,22 +360,17 @@ parseWorkbook = function(workbook, fileName) {
             let valStr = String(rawVal).trim();
             if (valStr === '') continue;
 
-            let isOff = isOffsite(valStr);
-            let isFengA = (name === '馮一民' && valStr === 'A');
-
-            if (isOff) {
-                rawRows[r][col] = 'F';
-                globalSpecialCells.set(`${name}_${col}`, { offsite: true, feng: false });
-            } else if (isFengA) {
-                rawRows[r][col] = 'M3';
-                globalSpecialCells.set(`${name}_${col}`, { offsite: false, feng: true });
+            let { value, flags } = transformCellValue(valStr, name);
+            rawRows[r][col] = value;
+            if (flags.offsite || flags.feng || flags.yellow || flags.purple) {
+                globalSpecialCells.set(`${name}_${col}`, flags);
             }
         }
     }
 
-    // 檢查資料
+    // 檢查是否有資料
     let hasAny = false;
-    for (let name in personNameToRowIndex) {
+    for (let name of sortedNamesGlobal) {
         let r = personNameToRowIndex[name];
         for (let i = 0; i < dateCols.length; i++) {
             if (String(rawRows[r][dateCols[i]] || '').trim() !== '') { hasAny = true; break; }
@@ -587,12 +380,164 @@ parseWorkbook = function(workbook, fileName) {
     if (!hasAny) { showError('無有效班表資料'); return; }
 
     hideLoading();
-    renderPreviewTable();
-};
+    currentSinglePerson = null;
+    renderMultiPersonTable();
+    document.getElementById('multiPersonView').style.display = 'block';
+    document.getElementById('singlePersonView').style.display = 'none';
+}
+
+/* ===================== 判斷是否為中晚班群組起始（第 10 個姓名之後且第一天為 K5/K6） ===================== */
+function isLateGroupStart(index, name) {
+    // index 為 0-based，第 10 個姓名表示 index >= 10
+    if (index < 10) return false;
+    let r = personNameToRowIndex[name];
+    if (r === undefined) return false;
+    // 第一天（dateCols[0]）
+    let firstVal = String(rawRows[r][dateCols[0]] || '').trim();
+    return (firstVal === 'K5' || firstVal === 'K6');
+}
+
+/* ===================== 渲染表格（多人 / 單人共用） ===================== */
+function buildTableHtml(namesList, isSingle) {
+    const today = new Date();
+    let html = '<table class="excel-preview-table">';
+
+    // 表頭第 1 列：星期
+    html += '<thead><tr>';
+    html += '<th class="corner-cell" rowspan="2">姓名</th>';
+    for (let i = 0; i < allDates.length; i++) {
+        const d = allDates[i];
+        const dow = new Date(scheduleYear, scheduleMonth - 1, d).getDay();
+        const isToday = (scheduleYear === today.getFullYear() && scheduleMonth === today.getMonth() + 1 && d === today.getDate());
+        html += `<th class="dow-header${isToday ? ' today-col' : ''}">${DOW_CN[dow]}</th>`;
+    }
+    html += '</tr>';
+
+    // 表頭第 2 列：日期
+    html += '<tr>';
+    for (let i = 0; i < allDates.length; i++) {
+        const d = allDates[i];
+        const isToday = (scheduleYear === today.getFullYear() && scheduleMonth === today.getMonth() + 1 && d === today.getDate());
+        html += `<th class="date-header${isToday ? ' today-col' : ''}">${d}</th>`;
+    }
+    html += '</tr></thead><tbody>';
+
+    // 資料列
+    let prevWasLateGroup = false;
+    for (let idx = 0; idx < namesList.length; idx++) {
+        const name = namesList[idx];
+        const r = personNameToRowIndex[name];
+        if (r === undefined) continue;
+        const isFeng = (name === '馮一民');
+
+        // 判斷是否需要在這一列上方加紅色粗線（中晚班群組起始）
+        let needDivider = false;
+        if (!isSingle) {
+            let lateStart = isLateGroupStart(idx, name);
+            if (lateStart && !prevWasLateGroup) {
+                needDivider = true;
+                prevWasLateGroup = true;
+            } else if (!lateStart) {
+                prevWasLateGroup = false;
+            }
+        }
+
+        if (needDivider) {
+            html += `<tr class="group-divider"><td colspan="${allDates.length + 1}" style="height:0;padding:0;border:none;"></td></tr>`;
+        }
+
+        html += '<tr>';
+        html += `<td class="name-col" data-name="${escapeHtml(name)}">${escapeHtml(name)}${isFeng ? ' 👤' : ''}</td>`;
+
+        for (let i = 0; i < dateCols.length; i++) {
+            const col = dateCols[i];
+            const displayVal = String(rawRows[r][col] === undefined || rawRows[r][col] === null ? '' : rawRows[r][col]).trim();
+            const key = `${name}_${col}`;
+            const flags = globalSpecialCells.get(key) || {};
+
+            let cellClass = 'editable-cell';
+            let titleText = displayVal;
+            if (flags.offsite) { cellClass += ' offsite-cell'; }
+            if (flags.feng) { cellClass += ' feng-cell'; }
+            if (flags.yellow) {
+                cellClass += ' shift-change-yellow';
+                titleText = `原班表：${flags.origText || ''}`;
+            }
+            if (flags.purple) { cellClass += ' k5k6-lightpurple'; }
+
+            html += `<td class="${cellClass}" data-name="${escapeHtml(name)}" data-col="${col}" data-date="${allDates[i]}" title="${escapeHtml(titleText)}">${escapeHtml(displayVal)}</td>`;
+        }
+        html += '</tr>';
+    }
+
+    html += '</tbody></table>';
+    return html;
+}
+
+/* ===================== 渲染多人總表 ===================== */
+function renderMultiPersonTable() {
+    const container = document.getElementById('gridContainer');
+    if (!container) return;
+    if (!rawRows.length || !sortedNamesGlobal.length) { container.innerHTML = ''; return; }
+
+    container.innerHTML = buildTableHtml(sortedNamesGlobal, false);
+
+    // 綁定點擊：人名 → 單人放大；儲存格 → 編輯
+    container.querySelectorAll('td.name-col').forEach(td => {
+        td.addEventListener('click', function () {
+            const name = this.dataset.name;
+            openSinglePersonView(name);
+        });
+    });
+    container.querySelectorAll('td.editable-cell').forEach(td => {
+        td.addEventListener('click', function () {
+            const name = this.dataset.name;
+            const col = parseInt(this.dataset.col);
+            const date = this.dataset.date;
+            openEditModal(name, col, date, this.textContent.trim());
+        });
+    });
+
+    // 月份標題
+    const titleEl = document.getElementById('monthTitle');
+    const titleBar = document.getElementById('monthTitleBar');
+    if (titleEl && titleBar) {
+        titleEl.textContent = `${scheduleYear}年${String(scheduleMonth).padStart(2, '0')}月班表`;
+        titleBar.style.display = 'block';
+    }
+}
+
+/* ===================== 單人放大檢視 ===================== */
+function openSinglePersonView(name) {
+    currentSinglePerson = name;
+    const container = document.getElementById('singleGridContainer');
+    if (!container) return;
+
+    container.innerHTML = buildTableHtml([name], true);
+
+    // 綁定編輯（單人檢視也允許編輯）
+    container.querySelectorAll('td.editable-cell').forEach(td => {
+        td.addEventListener('click', function () {
+            const pName = this.dataset.name;
+            const col = parseInt(this.dataset.col);
+            const date = this.dataset.date;
+            openEditModal(pName, col, date, this.textContent.trim());
+        });
+    });
+
+    document.getElementById('multiPersonView').style.display = 'none';
+    document.getElementById('singlePersonView').style.display = 'block';
+}
+
+function backToMulti() {
+    currentSinglePerson = null;
+    document.getElementById('singlePersonView').style.display = 'none';
+    document.getElementById('multiPersonView').style.display = 'block';
+    renderMultiPersonTable();
+}
 
 /* ===================== 編輯儲存格 ===================== */
 function openEditModal(personName, colIndex, dateNum, currentValue) {
-    // 建立 modal（若已存在則移除）
     let old = document.getElementById('editModal');
     if (old) old.remove();
 
@@ -607,7 +552,7 @@ function openEditModal(personName, colIndex, dateNum, currentValue) {
           <div class="modal-body">
             <label class="form-label">儲存格內容</label>
             <input type="text" class="form-control" id="editCellInput" value="${escapeHtml(currentValue)}" style="color:#000000;">
-            <div class="mt-2 text-muted" style="font-size:0.85rem;">提示：若輸入包含外站關鍵字，儲存後會自動轉為 F 並標紅。</div>
+            <div class="mt-2 text-muted" style="font-size:0.85rem;">儲存後會自動套用特殊規則（外站→F、A→AL、M/K0+福/L→D、喪/主管訓練→D、K5/K6+A/福/L→淺紫…等）。</div>
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
@@ -627,30 +572,29 @@ function openEditModal(personName, colIndex, dateNum, currentValue) {
         let rowIdx = personNameToRowIndex[personName];
         if (rowIdx === undefined) { bsModal.hide(); return; }
 
-        // 先判斷原始輸入是否含外站關鍵字（在轉換前）
-        let isOffInput = isOffsite(newVal);
-        let isFengInput = (personName === '馮一民' && newVal === 'A');
+        // 先移除舊的特殊標記
+        globalSpecialCells.delete(`${personName}_${colIndex}`);
 
-        // 更新 rawRows
+        // 寫入原始輸入，再套用轉換
         rawRows[rowIdx][colIndex] = newVal;
-
-        // 套用特殊規則
-        if (isOffInput) {
-            rawRows[rowIdx][colIndex] = 'F';
-            globalSpecialCells.set(`${personName}_${colIndex}`, { offsite: true, feng: false });
-        } else if (isFengInput) {
-            rawRows[rowIdx][colIndex] = 'M3';
-            globalSpecialCells.set(`${personName}_${colIndex}`, { offsite: false, feng: true });
-        } else {
-            // 若原本有特殊標記，但這次輸入不符合，移除標記
-            if (globalSpecialCells.has(`${personName}_${colIndex}`)) {
-                globalSpecialCells.delete(`${personName}_${colIndex}`);
+        if (newVal !== '') {
+            let { value, flags } = transformCellValue(newVal, personName);
+            rawRows[rowIdx][colIndex] = value;
+            if (flags.offsite || flags.feng || flags.yellow || flags.purple) {
+                globalSpecialCells.set(`${personName}_${colIndex}`, flags);
             }
         }
 
-        renderPreviewTable();
         bsModal.hide();
-        setTimeout(() => modalElem.remove(), 300);
+        setTimeout(() => {
+            modalElem.remove();
+            // 重新渲染目前檢視
+            if (currentSinglePerson) {
+                openSinglePersonView(currentSinglePerson);
+            } else {
+                renderMultiPersonTable();
+            }
+        }, 300);
     };
 
     bsModal.show();
@@ -661,24 +605,20 @@ function openEditModal(personName, colIndex, dateNum, currentValue) {
 function downloadExcel() {
     if (!rawRows.length) { alert('沒有資料可下載'); return; }
 
-    // 複製 rawRows 深層，避免修改到原始
     let data = rawRows.map(row => row.slice());
 
-    // 套用特殊規則（已套用過，但為保險再檢查一次，確保下載內容正確）
-    for (let name in personNameToRowIndex) {
+    // 再次確保所有特殊規則已套用（雙重保險）
+    for (let name of sortedNamesGlobal) {
         let r = personNameToRowIndex[name];
         for (let i = 0; i < dateCols.length; i++) {
             let col = dateCols[i];
             let val = String(data[r][col] === undefined || data[r][col] === null ? '' : data[r][col]).trim();
             if (val === '') continue;
-            let isOff = isOffsite(val);
-            let isFengA = (name === '馮一民' && val === 'A');
-            if (isOff) data[r][col] = 'F';
-            else if (isFengA) data[r][col] = 'M3';
+            let { value } = transformCellValue(val, name);
+            data[r][col] = value;
         }
     }
 
-    // 建立工作表
     const ws = XLSX.utils.aoa_to_sheet(data);
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, '班表');
@@ -764,15 +704,19 @@ document.addEventListener('DOMContentLoaded', () => {
             dateCols = [];
             allDates = [];
             personNameToRowIndex = {};
+            sortedNamesGlobal = [];
             globalSpecialCells.clear();
+            currentSinglePerson = null;
             document.getElementById('resultSection').style.display = 'none';
             document.getElementById('gridContainer').innerHTML = '';
+            document.getElementById('singleGridContainer').innerHTML = '';
             document.getElementById('monthTitleBar').style.display = 'none';
             expandUpload();
         }
     };
 
     document.getElementById('downloadExcelBtn').onclick = downloadExcel;
+    document.getElementById('backToMultiBtn').onclick = backToMulti;
 });
 </script>
 </body>
