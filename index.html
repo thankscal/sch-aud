@@ -53,7 +53,7 @@
     .excel-preview-table td.offsite-cell { background: #ffcdd2; font-weight: 800; color: #000000; }
     .excel-preview-table td.feng-cell { background: #ff0000; color: #000000; font-weight: 800; }
     .excel-preview-table td.shift-change-yellow { background: #fff176; font-weight: 800; color: #000000; cursor: help; }
-    .excel-preview-table td.k5k6-lightpurple { background: #e1bee7; font-weight: 800; color: #000000; }
+    .excel-preview-table td.k5k6-nextday-purple { background: #e1bee7 !important; font-weight: 800; color: #000000; cursor: help; }
     .excel-preview-table .date-header { background: #c5cae9; }
     .excel-preview-table .dow-header { background: #b0bec5; }
 
@@ -90,7 +90,7 @@
         • <strong>A → AL</strong>。<br>
         • <strong>M、K0 後遇福或 L → D</strong>（黃底，滑鼠移入顯示原班表）。<br>
         • <strong>喪 → D</strong>、<strong>主管訓練 → D</strong>（黃底，滑鼠移入顯示原班表）。<br>
-        • <strong>K5、K6 後遇 A、福、L</strong> → 保留原文字，<strong>淺紫底</strong>（滑鼠移入顯示原班表）。<br>
+        • <strong>前一天為 K5 或 K6，隔天遇 A、福、L</strong> → 隔天那格以<strong>淺紫色背景</strong>標示（滑鼠移入顯示原班表）。<br>
         • <strong>點擊人名</strong> → 單獨放大該人員班表，可切換上一個／下一個人名。<br>
         • <strong>第 10 個姓名之後</strong>：若第一天為 K5 或 K6，則該員下方以紅色粗線區隔（只會有一條）。<br>
         • 所有文字顏色為黑色。
@@ -223,33 +223,28 @@ function transformCellValue(rawVal, personName) {
         return { value: 'M3', flags };
     }
 
-    // 3. A → AL
-    if (val === 'A') {
-        val = 'AL';
-    }
-
-    // 4. 外站關鍵字 → F (紅色)
+    // 3. 外站關鍵字 → F (紅色)
     if (isOffsite(val)) {
         flags.offsite = true;
         flags.origText = val;
         return { value: 'F', flags };
     }
 
-    // 5. 喪 → D (黃色)
+    // 4. 喪 → D (黃色)
     if (val === '喪') {
         flags.yellow = true;
         flags.origText = val;
         return { value: 'D', flags };
     }
 
-    // 6. 主管訓練 → D (黃色)
+    // 5. 主管訓練 → D (黃色)
     if (val === '主管訓練') {
         flags.yellow = true;
         flags.origText = val;
         return { value: 'D', flags };
     }
 
-    // 7. M、K0 後面遇到 福 或 L → D (黃色)
+    // 6. M、K0 後面遇到 福 或 L → D (黃色)
     let mYellow = val.match(/^(M|K0)(福|L)$/);
     if (mYellow) {
         flags.yellow = true;
@@ -257,12 +252,9 @@ function transformCellValue(rawVal, personName) {
         return { value: 'D', flags };
     }
 
-    // 8. K5、K6 後面遇到 A、福、L → 保留原文字，淺紫色
-    let mPurple = val.match(/^(K5|K6)(A|福|L)$/);
-    if (mPurple) {
-        flags.purple = true;
-        flags.origText = val;
-        return { value: val, flags };
+    // 7. A → AL (單獨的 A 才轉換)
+    if (val === 'A') {
+        val = 'AL';
     }
 
     return { value: val, flags };
@@ -350,7 +342,7 @@ function parseWorkbook(workbook, fileName) {
     // 依原始順序排序
     sortedNamesGlobal = Object.keys(personNameToRowIndex).sort((a, b) => personNameToRowIndex[a] - personNameToRowIndex[b]);
 
-    // 套用所有特殊規則
+    // 套用所有特殊規則（第一階段：單格轉換）
     for (let name of sortedNamesGlobal) {
         let r = personNameToRowIndex[name];
         for (let i = 0; i < dateCols.length; i++) {
@@ -362,8 +354,39 @@ function parseWorkbook(workbook, fileName) {
 
             let { value, flags } = transformCellValue(valStr, name);
             rawRows[r][col] = value;
-            if (flags.offsite || flags.feng || flags.yellow || flags.purple) {
+            if (flags.offsite || flags.feng || flags.yellow) {
                 globalSpecialCells.set(`${name}_${col}`, flags);
+            }
+        }
+    }
+
+    // 第二階段：檢查「前一天為 K5/K6，隔天為 A/福/L」→ 隔天那格淺紫色
+    for (let name of sortedNamesGlobal) {
+        let r = personNameToRowIndex[name];
+        for (let i = 0; i < dateCols.length; i++) {
+            let col = dateCols[i];
+            let currentVal = String(rawRows[r][col] === undefined || rawRows[r][col] === null ? '' : rawRows[r][col]).trim();
+            if (currentVal === '') continue;
+
+            // 檢查是否為 A、福、L（注意：A 已被轉成 AL，所以也要檢查 AL）
+            let isTarget = (currentVal === 'A' || currentVal === 'AL' || currentVal === '福' || currentVal === 'L');
+            if (!isTarget) continue;
+
+            // 找前一天（日期減 1）
+            let dateNum = allDates[i];
+            let prevDateNum = dateNum - 1;
+            if (prevDateNum < 1) continue;
+            let prevCol = dateCols[allDates.indexOf(prevDateNum)];
+            if (prevCol === undefined) continue;
+
+            let prevVal = String(rawRows[r][prevCol] === undefined || rawRows[r][prevCol] === null ? '' : rawRows[r][prevCol]).trim();
+            if (prevVal === 'K5' || prevVal === 'K6') {
+                // 標記淺紫色
+                let key = `${name}_${col}`;
+                let existing = globalSpecialCells.get(key) || {};
+                existing.purple = true;
+                existing.origText = currentVal;
+                globalSpecialCells.set(key, existing);
             }
         }
     }
@@ -386,7 +409,7 @@ function parseWorkbook(workbook, fileName) {
     document.getElementById('singlePersonView').style.display = 'none';
 }
 
-/* ===================== 判斷是否為中晚班群組起始（第 10 個姓名之後且第一天為 K5/K6） ===================== */
+/* ===================== 判斷是否為中晚班群組起始 ===================== */
 function isLateGroupStart(index, name) {
     if (index < 10) return false;
     let r = personNameToRowIndex[name];
@@ -421,14 +444,13 @@ function buildTableHtml(namesList, isSingle) {
     html += '</tr></thead><tbody>';
 
     // 資料列
-    let dividerInserted = false;  // 只插入一條紅色粗線
+    let dividerInserted = false;
     for (let idx = 0; idx < namesList.length; idx++) {
         const name = namesList[idx];
         const r = personNameToRowIndex[name];
         if (r === undefined) continue;
         const isFeng = (name === '馮一民');
 
-        // 判斷是否需要在這一列上方加紅色粗線（只加一次）
         if (!isSingle && !dividerInserted && isLateGroupStart(idx, name)) {
             html += `<tr class="group-divider"><td colspan="${allDates.length + 1}" style="height:0;padding:0;border:none;"></td></tr>`;
             dividerInserted = true;
@@ -452,7 +474,7 @@ function buildTableHtml(namesList, isSingle) {
                 titleText = `原班表：${flags.origText || ''}`;
             }
             if (flags.purple) {
-                cellClass += ' k5k6-lightpurple';
+                cellClass += ' k5k6-nextday-purple';
                 titleText = `原班表：${flags.origText || ''}`;
             }
 
@@ -473,7 +495,6 @@ function renderMultiPersonTable() {
 
     container.innerHTML = buildTableHtml(sortedNamesGlobal, false);
 
-    // 綁定點擊：人名 → 單人放大；儲存格 → 編輯
     container.querySelectorAll('td.name-col').forEach(td => {
         td.addEventListener('click', function () {
             const name = this.dataset.name;
@@ -489,7 +510,6 @@ function renderMultiPersonTable() {
         });
     });
 
-    // 月份標題
     const titleEl = document.getElementById('monthTitle');
     const titleBar = document.getElementById('monthTitleBar');
     if (titleEl && titleBar) {
@@ -506,7 +526,6 @@ function openSinglePersonView(name) {
 
     container.innerHTML = buildTableHtml([name], true);
 
-    // 綁定編輯（單人檢視也允許編輯）
     container.querySelectorAll('td.editable-cell').forEach(td => {
         td.addEventListener('click', function () {
             const pName = this.dataset.name;
@@ -554,7 +573,7 @@ function openEditModal(personName, colIndex, dateNum, currentValue) {
           <div class="modal-body">
             <label class="form-label">儲存格內容</label>
             <input type="text" class="form-control" id="editCellInput" value="${escapeHtml(currentValue)}" style="color:#000000;">
-            <div class="mt-2 text-muted" style="font-size:0.85rem;">儲存後會自動套用特殊規則（外站→F、A→AL、M/K0+福/L→D、喪/主管訓練→D、K5/K6+A/福/L→淺紫…等）。</div>
+            <div class="mt-2 text-muted" style="font-size:0.85rem;">儲存後會自動套用特殊規則（外站→F、A→AL、M/K0+福/L→D、喪/主管訓練→D、前一天K5/K6+隔天A/福/L→淺紫…等）。</div>
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
@@ -574,18 +593,19 @@ function openEditModal(personName, colIndex, dateNum, currentValue) {
         let rowIdx = personNameToRowIndex[personName];
         if (rowIdx === undefined) { bsModal.hide(); return; }
 
-        // 先移除舊的特殊標記
         globalSpecialCells.delete(`${personName}_${colIndex}`);
 
-        // 寫入原始輸入，再套用轉換
         rawRows[rowIdx][colIndex] = newVal;
         if (newVal !== '') {
             let { value, flags } = transformCellValue(newVal, personName);
             rawRows[rowIdx][colIndex] = value;
-            if (flags.offsite || flags.feng || flags.yellow || flags.purple) {
+            if (flags.offsite || flags.feng || flags.yellow) {
                 globalSpecialCells.set(`${personName}_${colIndex}`, flags);
             }
         }
+
+        // 編輯後重新計算所有紫色標記
+        recalcPurpleFlags();
 
         bsModal.hide();
         setTimeout(() => {
@@ -602,13 +622,52 @@ function openEditModal(personName, colIndex, dateNum, currentValue) {
     modalElem.addEventListener('hidden.bs.modal', () => { if (modalElem) modalElem.remove(); });
 }
 
+/* ===================== 重新計算紫色標記（編輯後呼叫） ===================== */
+function recalcPurpleFlags() {
+    // 先清除所有 purple 標記（保留其他）
+    for (let [key, flags] of globalSpecialCells) {
+        if (flags.purple) {
+            flags.purple = false;
+            if (!flags.offsite && !flags.feng && !flags.yellow) {
+                globalSpecialCells.delete(key);
+            }
+        }
+    }
+    // 重新掃描
+    for (let name of sortedNamesGlobal) {
+        let r = personNameToRowIndex[name];
+        for (let i = 0; i < dateCols.length; i++) {
+            let col = dateCols[i];
+            let currentVal = String(rawRows[r][col] === undefined || rawRows[r][col] === null ? '' : rawRows[r][col]).trim();
+            if (currentVal === '') continue;
+
+            let isTarget = (currentVal === 'A' || currentVal === 'AL' || currentVal === '福' || currentVal === 'L');
+            if (!isTarget) continue;
+
+            let dateNum = allDates[i];
+            let prevDateNum = dateNum - 1;
+            if (prevDateNum < 1) continue;
+            let prevCol = dateCols[allDates.indexOf(prevDateNum)];
+            if (prevCol === undefined) continue;
+
+            let prevVal = String(rawRows[r][prevCol] === undefined || rawRows[r][prevCol] === null ? '' : rawRows[r][prevCol]).trim();
+            if (prevVal === 'K5' || prevVal === 'K6') {
+                let key = `${name}_${col}`;
+                let existing = globalSpecialCells.get(key) || {};
+                existing.purple = true;
+                existing.origText = currentVal;
+                globalSpecialCells.set(key, existing);
+            }
+        }
+    }
+}
+
 /* ===================== 下載 Excel ===================== */
 function downloadExcel() {
     if (!rawRows.length) { alert('沒有資料可下載'); return; }
 
     let data = rawRows.map(row => row.slice());
 
-    // 再次確保所有特殊規則已套用（雙重保險）
     for (let name of sortedNamesGlobal) {
         let r = personNameToRowIndex[name];
         for (let i = 0; i < dateCols.length; i++) {
