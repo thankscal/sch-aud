@@ -57,15 +57,15 @@
     .excel-preview-table .date-header { background: #c5cae9; }
     .excel-preview-table .dow-header { background: #b0bec5; }
 
-    /* ===== 紅色粗線區隔 ===== */
+    /* ===== 紅色粗線區隔（只在一條） ===== */
     tr.group-divider td { border-top: 5px solid #e53935 !important; }
 
     /* ===== 單人放大檢視 ===== */
     .single-person-view { display: none; }
-    .single-person-view .excel-preview-table { font-size: 15px; }
-    .single-person-view .excel-preview-table th, .single-person-view .excel-preview-table td { padding: 6px 8px; }
-    .single-person-view .excel-preview-table .name-col { font-size: 16px; }
-    .back-btn-bar { text-align: center; margin-bottom: 16px; }
+    .single-person-view .excel-preview-table { font-size: 16px; }
+    .single-person-view .excel-preview-table th, .single-person-view .excel-preview-table td { padding: 6px 10px; }
+    .single-person-view .excel-preview-table .name-col { font-size: 18px; }
+    .back-btn-bar { text-align: center; margin-bottom: 16px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
 
     @media (max-width: 768px) {
         .excel-preview-table { font-size: 10px; }
@@ -90,9 +90,9 @@
         • <strong>A → AL</strong>。<br>
         • <strong>M、K0 後遇福或 L → D</strong>（黃底，滑鼠移入顯示原班表）。<br>
         • <strong>喪 → D</strong>、<strong>主管訓練 → D</strong>（黃底，滑鼠移入顯示原班表）。<br>
-        • <strong>K5、K6 後遇 A、福、L</strong> → 淺紫底。<br>
-        • <strong>點擊人名</strong> → 單獨放大該人員班表。<br>
-        • <strong>第 10 個姓名之後</strong>：若第一天為 K5 或 K6，則該員下方以紅色粗線區隔（中晚班群組）。<br>
+        • <strong>K5、K6 後遇 A、福、L</strong> → 保留原文字，<strong>淺紫底</strong>（滑鼠移入顯示原班表）。<br>
+        • <strong>點擊人名</strong> → 單獨放大該人員班表，可切換上一個／下一個人名。<br>
+        • <strong>第 10 個姓名之後</strong>：若第一天為 K5 或 K6，則該員下方以紅色粗線區隔（只會有一條）。<br>
         • 所有文字顏色為黑色。
     </div>
 
@@ -146,6 +146,8 @@
         <div class="single-person-view" id="singlePersonView">
             <div class="back-btn-bar">
                 <button class="btn btn-outline-primary" id="backToMultiBtn"><i class="bi bi-arrow-left"></i> 返回全部人員</button>
+                <button class="btn btn-outline-secondary" id="prevPersonBtn"><i class="bi bi-chevron-left"></i> 上一個人名</button>
+                <button class="btn btn-outline-secondary" id="nextPersonBtn">下一個人名 <i class="bi bi-chevron-right"></i></button>
             </div>
             <div class="grid-scroll" id="singleGridScroll">
                 <div id="singleGridContainer"></div>
@@ -206,7 +208,6 @@ function isValidPersonName(name) {
 
 /* ===================== 特殊規則轉換（單一儲存格） ===================== */
 function transformCellValue(rawVal, personName) {
-    // 回傳 { value, flags }
     let val = String(rawVal === undefined || rawVal === null ? '' : rawVal).trim();
     let flags = { offsite: false, feng: false, yellow: false, purple: false, origText: val };
 
@@ -222,7 +223,7 @@ function transformCellValue(rawVal, personName) {
         return { value: 'M3', flags };
     }
 
-    // 3. A → AL (但要先確認不是馮一民，上面已處理)
+    // 3. A → AL
     if (val === 'A') {
         val = 'AL';
     }
@@ -249,7 +250,6 @@ function transformCellValue(rawVal, personName) {
     }
 
     // 7. M、K0 後面遇到 福 或 L → D (黃色)
-    //    表示原始字串為 "M福"、"ML"、"K0福"、"K0L" 等
     let mYellow = val.match(/^(M|K0)(福|L)$/);
     if (mYellow) {
         flags.yellow = true;
@@ -257,7 +257,7 @@ function transformCellValue(rawVal, personName) {
         return { value: 'D', flags };
     }
 
-    // 8. K5、K6 後面遇到 A、福、L → 淺紫色
+    // 8. K5、K6 後面遇到 A、福、L → 保留原文字，淺紫色
     let mPurple = val.match(/^(K5|K6)(A|福|L)$/);
     if (mPurple) {
         flags.purple = true;
@@ -388,11 +388,9 @@ function parseWorkbook(workbook, fileName) {
 
 /* ===================== 判斷是否為中晚班群組起始（第 10 個姓名之後且第一天為 K5/K6） ===================== */
 function isLateGroupStart(index, name) {
-    // index 為 0-based，第 10 個姓名表示 index >= 10
     if (index < 10) return false;
     let r = personNameToRowIndex[name];
     if (r === undefined) return false;
-    // 第一天（dateCols[0]）
     let firstVal = String(rawRows[r][dateCols[0]] || '').trim();
     return (firstVal === 'K5' || firstVal === 'K6');
 }
@@ -423,27 +421,17 @@ function buildTableHtml(namesList, isSingle) {
     html += '</tr></thead><tbody>';
 
     // 資料列
-    let prevWasLateGroup = false;
+    let dividerInserted = false;  // 只插入一條紅色粗線
     for (let idx = 0; idx < namesList.length; idx++) {
         const name = namesList[idx];
         const r = personNameToRowIndex[name];
         if (r === undefined) continue;
         const isFeng = (name === '馮一民');
 
-        // 判斷是否需要在這一列上方加紅色粗線（中晚班群組起始）
-        let needDivider = false;
-        if (!isSingle) {
-            let lateStart = isLateGroupStart(idx, name);
-            if (lateStart && !prevWasLateGroup) {
-                needDivider = true;
-                prevWasLateGroup = true;
-            } else if (!lateStart) {
-                prevWasLateGroup = false;
-            }
-        }
-
-        if (needDivider) {
+        // 判斷是否需要在這一列上方加紅色粗線（只加一次）
+        if (!isSingle && !dividerInserted && isLateGroupStart(idx, name)) {
             html += `<tr class="group-divider"><td colspan="${allDates.length + 1}" style="height:0;padding:0;border:none;"></td></tr>`;
+            dividerInserted = true;
         }
 
         html += '<tr>';
@@ -463,7 +451,10 @@ function buildTableHtml(namesList, isSingle) {
                 cellClass += ' shift-change-yellow';
                 titleText = `原班表：${flags.origText || ''}`;
             }
-            if (flags.purple) { cellClass += ' k5k6-lightpurple'; }
+            if (flags.purple) {
+                cellClass += ' k5k6-lightpurple';
+                titleText = `原班表：${flags.origText || ''}`;
+            }
 
             html += `<td class="${cellClass}" data-name="${escapeHtml(name)}" data-col="${col}" data-date="${allDates[i]}" title="${escapeHtml(titleText)}">${escapeHtml(displayVal)}</td>`;
         }
@@ -536,6 +527,17 @@ function backToMulti() {
     renderMultiPersonTable();
 }
 
+/* ===================== 上一個 / 下一個人名 ===================== */
+function goToAdjacentPerson(direction) {
+    if (!currentSinglePerson) return;
+    let idx = sortedNamesGlobal.indexOf(currentSinglePerson);
+    if (idx === -1) return;
+    let newIdx = idx + direction;
+    if (newIdx < 0 || newIdx >= sortedNamesGlobal.length) return;
+    let newName = sortedNamesGlobal[newIdx];
+    openSinglePersonView(newName);
+}
+
 /* ===================== 編輯儲存格 ===================== */
 function openEditModal(personName, colIndex, dateNum, currentValue) {
     let old = document.getElementById('editModal');
@@ -588,7 +590,6 @@ function openEditModal(personName, colIndex, dateNum, currentValue) {
         bsModal.hide();
         setTimeout(() => {
             modalElem.remove();
-            // 重新渲染目前檢視
             if (currentSinglePerson) {
                 openSinglePersonView(currentSinglePerson);
             } else {
@@ -717,6 +718,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('downloadExcelBtn').onclick = downloadExcel;
     document.getElementById('backToMultiBtn').onclick = backToMulti;
+    document.getElementById('prevPersonBtn').onclick = () => goToAdjacentPerson(-1);
+    document.getElementById('nextPersonBtn').onclick = () => goToAdjacentPerson(1);
 });
 </script>
 </body>
