@@ -48,6 +48,7 @@
     .excel-preview-table .corner-cell { background: #d9d0b8; }
     .excel-preview-table .name-col { background: #f5f0e0; font-weight: 700; position: sticky; left: 0; z-index: 2; cursor: pointer; }
     .excel-preview-table .name-col:hover { background: #ffe082; }
+    .excel-preview-table .emp-col { background: #e8e0c8; font-weight: 700; position: sticky; left: 0; z-index: 2; }
     .excel-preview-table td.editable-cell { cursor: pointer; }
     .excel-preview-table td.editable-cell:hover { background: #e8f0fe; }
     .excel-preview-table td.offsite-cell { background: #ffcdd2; font-weight: 800; color: #000000; }
@@ -65,7 +66,29 @@
     .single-person-view .excel-preview-table { font-size: 16px; }
     .single-person-view .excel-preview-table th, .single-person-view .excel-preview-table td { padding: 6px 10px; }
     .single-person-view .excel-preview-table .name-col { font-size: 18px; }
+    .single-person-view .excel-preview-table .emp-col { font-size: 16px; }
     .back-btn-bar { text-align: center; margin-bottom: 16px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+    /* ===== 員工資訊列 ===== */
+    .emp-info-bar { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 16px; }
+    .emp-info-item { background: #fffdf6; border: 1px solid #d0c8b0; border-radius: 10px; padding: 8px 18px; font-size: 0.9rem; color: #000000; }
+    .emp-info-item strong { color: #4361ee; margin-right: 6px; }
+
+    /* ===== 複製功能 ===== */
+    .copy-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; margin-bottom: 14px; padding: 10px 16px; background: #fffdf6; border: 1px solid #d0c8b0; border-radius: 12px; }
+    .copy-controls .btn { border-radius: 10px; font-weight: 600; }
+    .copy-preview-box { display: none; margin-top: 18px; background: #fffdf6; border: 1px solid #d0c8b0; border-radius: 12px; padding: 14px 18px; }
+    .copy-preview-box h6 { color: #4361ee; font-weight: 700; margin-bottom: 10px; }
+    .copy-preview-content { font-family: 'Consolas', 'Courier New', monospace; font-size: 0.82rem; white-space: pre-wrap; word-break: break-all; background: #ffffff; border: 1px solid #e0d5b5; border-radius: 8px; padding: 10px 12px; max-height: 260px; overflow: auto; color: #000000; }
+    .copy-preview-meta { font-size: 0.8rem; color: #6c757d; margin-top: 8px; }
+
+    /* ===== 選取儲存格反白 ===== */
+    .excel-preview-table td.copy-selected { background: #b3d9ff !important; outline: 2px solid #4361ee; outline-offset: -2px; }
+    .excel-preview-table td.copy-anchor { background: #90caf9 !important; outline: 2px solid #0d47a1; outline-offset: -2px; }
+
+    /* ===== 下拉選單區 ===== */
+    .person-select-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; margin-bottom: 14px; }
+    .person-select-bar select { border-radius: 10px; padding: 8px 14px; border: 1px solid #4361ee; background: #ffffff; color: #000000; font-weight: 600; min-width: 200px; }
 
     @media (max-width: 768px) {
         .excel-preview-table { font-size: 10px; }
@@ -90,8 +113,12 @@
         • <strong>A → AL</strong>。<br>
         • <strong>M、K0 後遇福或 L → D</strong>（黃底，滑鼠移入顯示原班表）。<br>
         • <strong>喪 → D</strong>、<strong>主管訓練 → D</strong>（黃底，滑鼠移入顯示原班表）。<br>
+        • <strong>330E → D</strong>（黃底，滑鼠移入顯示「備註：330E 發動機複訓」）。<br>
+        • <strong>787RE → D</strong>（黃底，滑鼠移入顯示「備註：787RE 787複訓」）。<br>
         • <strong>前一天為 K5 或 K6，隔天遇 A、福、L</strong> → 隔天那格以<strong>淺紫色背景</strong>標示（滑鼠移入顯示原班表）。<br>
         • <strong>點擊人名</strong> → 單獨放大該人員班表，可切換上一個／下一個人名。<br>
+        • <strong>下拉選單</strong>：可直接選擇人名，快速切換單人放大檢視。<br>
+        • <strong>複製功能</strong>：開啟複製模式後，點選起始儲存格與結束儲存格，即可圈選範圍並在最下方預覽複製內容。<br>
         • <strong>第 10 個姓名之後</strong>：若第一天為 K5 或 K6，則該員下方以紅色粗線區隔（只會有一條）。<br>
         • 所有文字顏色為黑色。
     </div>
@@ -132,6 +159,28 @@
             <span class="month-title-text" id="monthTitle"></span>
         </div>
 
+        <!-- 員工資訊列：員工號 / 姓名 / 年度 / 月份 -->
+        <div class="emp-info-bar" id="empInfoBar" style="display:none;">
+            <div class="emp-info-item"><strong>員工號：</strong><span id="infoEmpNo">-</span></div>
+            <div class="emp-info-item"><strong>姓名：</strong><span id="infoEmpName">-</span></div>
+            <div class="emp-info-item"><strong>年度：</strong><span id="infoYear">-</span></div>
+            <div class="emp-info-item"><strong>月份：</strong><span id="infoMonth">-</span></div>
+        </div>
+
+        <!-- 下拉選單 + 複製功能控制列 -->
+        <div class="person-select-bar" id="personSelectBar" style="display:none;">
+            <label for="personSelect" class="fw-bold" style="color:#4361ee;"><i class="bi bi-person-badge"></i> 選擇人名：</label>
+            <select id="personSelect">
+                <option value="">-- 請選擇 --</option>
+            </select>
+        </div>
+
+        <div class="copy-controls" id="copyControls" style="display:none;">
+            <button class="btn btn-outline-primary btn-sm" id="toggleCopyModeBtn"><i class="bi bi-clipboard"></i> 開啟複製模式</button>
+            <span id="copyModeHint" class="text-muted" style="font-size:0.82rem; display:none;">請點擊起始儲存格，再點擊結束儲存格。</span>
+            <button class="btn btn-outline-secondary btn-sm" id="resetCopyBtn" style="display:none;"><i class="bi bi-x-circle"></i> 清除選取</button>
+        </div>
+
         <!-- 多人總表 -->
         <div id="multiPersonView">
             <div class="grid-scroll" id="gridScroll">
@@ -153,6 +202,13 @@
                 <div id="singleGridContainer"></div>
             </div>
         </div>
+
+        <!-- 複製預覽區（最下方） -->
+        <div class="copy-preview-box" id="copyPreviewBox">
+            <h6><i class="bi bi-clipboard-check"></i> 複製內容預覽</h6>
+            <div class="copy-preview-content" id="copyPreviewContent"></div>
+            <div class="copy-preview-meta" id="copyPreviewMeta"></div>
+        </div>
     </div>
 </div>
 
@@ -172,8 +228,18 @@ let scheduleYear, scheduleMonth;
 let fileNameGlobal = '';
 let personNameToRowIndex = {};
 let sortedNamesGlobal = [];
-let globalSpecialCells = new Map();   // key: `${name}_${col}` → { offsite, feng, yellow, purple, origText }
+let globalSpecialCells = new Map();   // key: `${name}_${col}` → { offsite, feng, yellow, purple, origText, note }
 let currentSinglePerson = null;
+
+/* 員工號相關 */
+let empNoColIndex = -1;          // 員工號所在欄位
+let empNoByName = {};            // name → 員工號
+
+/* 複製功能狀態 */
+let copyModeActive = false;
+let copyAnchor = null;           // { name, col, date }
+let copyEnd = null;              // { name, col, date }
+let copySelectedCells = [];      // [{ name, col, date }]
 
 /* ===================== 工具函式 ===================== */
 function escapeHtml(str) {
@@ -209,7 +275,7 @@ function isValidPersonName(name) {
 /* ===================== 特殊規則轉換（單一儲存格） ===================== */
 function transformCellValue(rawVal, personName) {
     let val = String(rawVal === undefined || rawVal === null ? '' : rawVal).trim();
-    let flags = { offsite: false, feng: false, yellow: false, purple: false, origText: val };
+    let flags = { offsite: false, feng: false, yellow: false, purple: false, origText: val, note: '' };
 
     if (val === '') return { value: '', flags };
 
@@ -244,7 +310,23 @@ function transformCellValue(rawVal, personName) {
         return { value: 'D', flags };
     }
 
-    // 6. M、K0 後面遇到 福 或 L → D (黃色)
+    // 6. 330E → D (黃色，備註：330E 發動機複訓)
+    if (val === '330E' || val.indexOf('330E') !== -1) {
+        flags.yellow = true;
+        flags.origText = val;
+        flags.note = '330E 發動機複訓';
+        return { value: 'D', flags };
+    }
+
+    // 7. 787RE → D (黃色，備註：787RE 787複訓)
+    if (val === '787RE' || val.indexOf('787RE') !== -1) {
+        flags.yellow = true;
+        flags.origText = val;
+        flags.note = '787RE 787複訓';
+        return { value: 'D', flags };
+    }
+
+    // 8. M、K0 後面遇到 福 或 L → D (黃色)
     let mYellow = val.match(/^(M|K0)(福|L)$/);
     if (mYellow) {
         flags.yellow = true;
@@ -252,7 +334,7 @@ function transformCellValue(rawVal, personName) {
         return { value: 'D', flags };
     }
 
-    // 7. A → AL (單獨的 A 才轉換)
+    // 9. A → AL (單獨的 A 才轉換)
     if (val === 'A') {
         val = 'AL';
     }
@@ -263,6 +345,8 @@ function transformCellValue(rawVal, personName) {
 /* ===================== 解析 Excel ===================== */
 function parseWorkbook(workbook, fileName) {
     globalSpecialCells = new Map();
+    empNoByName = {};
+    empNoColIndex = -1;
     fileNameGlobal = fileName;
     const sheet = workbook.Sheets[workbook.SheetNames[0]];
     let json = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '', raw: false });
@@ -324,10 +408,34 @@ function parseWorkbook(workbook, fileName) {
         }
     }
 
-    // 人員列
+    // 人員列 + 員工號
     personNameToRowIndex = {};
     rawRows = json.map(row => row.slice());
     let startRow = dateRowIdx + 1;
+
+    // 偵測員工號欄位：找出表頭中含「員工號 / 工號 / 員編」的欄位
+    let headerRow = json[dateRowIdx - 1] || [];
+    for (let c = 0; c < headerRow.length; c++) {
+        let h = String(headerRow[c] || '');
+        if (h.includes('員工號') || h.includes('工號') || h.includes('員編') || h.includes('員工編號')) {
+            empNoColIndex = c;
+            break;
+        }
+    }
+    // 若表頭找不到，嘗試從資料列中找：員工號通常是一串數字（>=4碼），且在姓名欄左邊
+    if (empNoColIndex === -1) {
+        // 找姓名欄位：通常在第 2 欄 (index 2)
+        for (let r = startRow; r < Math.min(startRow + 10, rawRows.length); r++) {
+            let row = rawRows[r];
+            if (!row) continue;
+            for (let c = 0; c < 2; c++) {
+                let v = String(row[c] || '').trim();
+                if (/^\d{4,}$/.test(v)) { empNoColIndex = c; break; }
+            }
+            if (empNoColIndex !== -1) break;
+        }
+    }
+
     for (let r = startRow; r < rawRows.length; r++) {
         let row = rawRows[r];
         if (!row) continue;
@@ -335,11 +443,15 @@ function parseWorkbook(workbook, fileName) {
         if (name && isValidPersonName(name)) {
             if (!personNameToRowIndex.hasOwnProperty(name)) {
                 personNameToRowIndex[name] = r;
+                // 員工號
+                if (empNoColIndex !== -1) {
+                    let empNo = String(row[empNoColIndex] || '').trim();
+                    if (empNo) empNoByName[name] = empNo;
+                }
             }
         }
     }
 
-    // 依原始順序排序
     sortedNamesGlobal = Object.keys(personNameToRowIndex).sort((a, b) => personNameToRowIndex[a] - personNameToRowIndex[b]);
 
     // 套用所有特殊規則（第一階段：單格轉換）
@@ -368,11 +480,9 @@ function parseWorkbook(workbook, fileName) {
             let currentVal = String(rawRows[r][col] === undefined || rawRows[r][col] === null ? '' : rawRows[r][col]).trim();
             if (currentVal === '') continue;
 
-            // 檢查是否為 A、福、L（注意：A 已被轉成 AL，所以也要檢查 AL）
             let isTarget = (currentVal === 'A' || currentVal === 'AL' || currentVal === '福' || currentVal === 'L');
             if (!isTarget) continue;
 
-            // 找前一天（日期減 1）
             let dateNum = allDates[i];
             let prevDateNum = dateNum - 1;
             if (prevDateNum < 1) continue;
@@ -381,7 +491,6 @@ function parseWorkbook(workbook, fileName) {
 
             let prevVal = String(rawRows[r][prevCol] === undefined || rawRows[r][prevCol] === null ? '' : rawRows[r][prevCol]).trim();
             if (prevVal === 'K5' || prevVal === 'K6') {
-                // 標記淺紫色
                 let key = `${name}_${col}`;
                 let existing = globalSpecialCells.get(key) || {};
                 existing.purple = true;
@@ -404,9 +513,41 @@ function parseWorkbook(workbook, fileName) {
 
     hideLoading();
     currentSinglePerson = null;
+    copyModeActive = false;
+    copyAnchor = null;
+    copyEnd = null;
+    copySelectedCells = [];
     renderMultiPersonTable();
+    updateEmpInfoBar();
+    populatePersonSelect();
     document.getElementById('multiPersonView').style.display = 'block';
     document.getElementById('singlePersonView').style.display = 'none';
+    document.getElementById('copyControls').style.display = 'flex';
+}
+
+/* ===================== 更新員工資訊列 ===================== */
+function updateEmpInfoBar() {
+    const bar = document.getElementById('empInfoBar');
+    if (!bar) return;
+    bar.style.display = 'flex';
+    document.getElementById('infoEmpNo').textContent = (sortedNamesGlobal.length > 0 && empNoByName[sortedNamesGlobal[0]]) ? empNoByName[sortedNamesGlobal[0]] : '-';
+    document.getElementById('infoEmpName').textContent = sortedNamesGlobal.length > 0 ? sortedNamesGlobal[0] : '-';
+    document.getElementById('infoYear').textContent = scheduleYear;
+    document.getElementById('infoMonth').textContent = String(scheduleMonth).padStart(2, '0');
+}
+
+/* ===================== 下拉選單 ===================== */
+function populatePersonSelect() {
+    const sel = document.getElementById('personSelect');
+    if (!sel) return;
+    sel.innerHTML = '<option value="">-- 請選擇 --</option>';
+    sortedNamesGlobal.forEach(name => {
+        let opt = document.createElement('option');
+        opt.value = name;
+        opt.textContent = name + (empNoByName[name] ? ` (${empNoByName[name]})` : '');
+        sel.appendChild(opt);
+    });
+    document.getElementById('personSelectBar').style.display = 'flex';
 }
 
 /* ===================== 判斷是否為中晚班群組起始 ===================== */
@@ -426,6 +567,7 @@ function buildTableHtml(namesList, isSingle) {
     // 表頭第 1 列：星期
     html += '<thead><tr>';
     html += '<th class="corner-cell" rowspan="2">姓名</th>';
+    html += '<th class="corner-cell" rowspan="2">員工號</th>';
     for (let i = 0; i < allDates.length; i++) {
         const d = allDates[i];
         const dow = new Date(scheduleYear, scheduleMonth - 1, d).getDay();
@@ -452,12 +594,15 @@ function buildTableHtml(namesList, isSingle) {
         const isFeng = (name === '馮一民');
 
         if (!isSingle && !dividerInserted && isLateGroupStart(idx, name)) {
-            html += `<tr class="group-divider"><td colspan="${allDates.length + 1}" style="height:0;padding:0;border:none;"></td></tr>`;
+            html += `<tr class="group-divider"><td colspan="${allDates.length + 2}" style="height:0;padding:0;border:none;"></td></tr>`;
             dividerInserted = true;
         }
 
         html += '<tr>';
         html += `<td class="name-col" data-name="${escapeHtml(name)}">${escapeHtml(name)}${isFeng ? ' 👤' : ''}</td>`;
+        // 員工號欄
+        let empNo = empNoByName[name] || '';
+        html += `<td class="emp-col">${escapeHtml(empNo)}</td>`;
 
         for (let i = 0; i < dateCols.length; i++) {
             const col = dateCols[i];
@@ -471,7 +616,11 @@ function buildTableHtml(namesList, isSingle) {
             if (flags.feng) { cellClass += ' feng-cell'; }
             if (flags.yellow) {
                 cellClass += ' shift-change-yellow';
-                titleText = `原班表：${flags.origText || ''}`;
+                if (flags.note) {
+                    titleText = `備註：${flags.note}`;
+                } else {
+                    titleText = `原班表：${flags.origText || ''}`;
+                }
             }
             if (flags.purple) {
                 cellClass += ' k5k6-nextday-purple';
@@ -501,8 +650,14 @@ function renderMultiPersonTable() {
             openSinglePersonView(name);
         });
     });
+
     container.querySelectorAll('td.editable-cell').forEach(td => {
-        td.addEventListener('click', function () {
+        td.addEventListener('click', function (e) {
+            if (copyModeActive) {
+                handleCopyClick(this);
+                e.stopPropagation();
+                return;
+            }
             const name = this.dataset.name;
             const col = parseInt(this.dataset.col);
             const date = this.dataset.date;
@@ -527,13 +682,25 @@ function openSinglePersonView(name) {
     container.innerHTML = buildTableHtml([name], true);
 
     container.querySelectorAll('td.editable-cell').forEach(td => {
-        td.addEventListener('click', function () {
+        td.addEventListener('click', function (e) {
+            if (copyModeActive) {
+                handleCopyClick(this);
+                e.stopPropagation();
+                return;
+            }
             const pName = this.dataset.name;
             const col = parseInt(this.dataset.col);
             const date = this.dataset.date;
             openEditModal(pName, col, date, this.textContent.trim());
         });
     });
+
+    // 同步下拉選單
+    const sel = document.getElementById('personSelect');
+    if (sel) sel.value = name;
+    // 更新員工資訊列
+    document.getElementById('infoEmpName').textContent = name;
+    document.getElementById('infoEmpNo').textContent = empNoByName[name] || '-';
 
     document.getElementById('multiPersonView').style.display = 'none';
     document.getElementById('singlePersonView').style.display = 'block';
@@ -573,7 +740,7 @@ function openEditModal(personName, colIndex, dateNum, currentValue) {
           <div class="modal-body">
             <label class="form-label">儲存格內容</label>
             <input type="text" class="form-control" id="editCellInput" value="${escapeHtml(currentValue)}" style="color:#000000;">
-            <div class="mt-2 text-muted" style="font-size:0.85rem;">儲存後會自動套用特殊規則（外站→F、A→AL、M/K0+福/L→D、喪/主管訓練→D、前一天K5/K6+隔天A/福/L→淺紫…等）。</div>
+            <div class="mt-2 text-muted" style="font-size:0.85rem;">儲存後會自動套用特殊規則（外站→F、A→AL、M/K0+福/L→D、喪/主管訓練→D、330E/787RE→D、前一天K5/K6+隔天A/福/L→淺紫…等）。</div>
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
@@ -604,7 +771,6 @@ function openEditModal(personName, colIndex, dateNum, currentValue) {
             }
         }
 
-        // 編輯後重新計算所有紫色標記
         recalcPurpleFlags();
 
         bsModal.hide();
@@ -624,7 +790,6 @@ function openEditModal(personName, colIndex, dateNum, currentValue) {
 
 /* ===================== 重新計算紫色標記（編輯後呼叫） ===================== */
 function recalcPurpleFlags() {
-    // 先清除所有 purple 標記（保留其他）
     for (let [key, flags] of globalSpecialCells) {
         if (flags.purple) {
             flags.purple = false;
@@ -633,7 +798,6 @@ function recalcPurpleFlags() {
             }
         }
     }
-    // 重新掃描
     for (let name of sortedNamesGlobal) {
         let r = personNameToRowIndex[name];
         for (let i = 0; i < dateCols.length; i++) {
@@ -660,6 +824,177 @@ function recalcPurpleFlags() {
             }
         }
     }
+}
+
+/* ===================== 複製功能 ===================== */
+function handleCopyClick(td) {
+    if (!copyModeActive) return;
+
+    const name = td.dataset.name;
+    const col = parseInt(td.dataset.col);
+    const date = parseInt(td.dataset.date);
+
+    if (!copyAnchor) {
+        // 設定起始格
+        copyAnchor = { name, col, date };
+        copyEnd = null;
+        clearCopySelectionClasses();
+        td.classList.add('copy-anchor');
+        document.getElementById('copyModeHint').textContent = '已選起始格：' + name + ' ' + date + '日，請點擊結束儲存格。';
+        document.getElementById('resetCopyBtn').style.display = 'inline-block';
+        // 清除預覽
+        document.getElementById('copyPreviewBox').style.display = 'none';
+    } else {
+        // 設定結束格，並圈選範圍
+        copyEnd = { name, col, date };
+        buildCopySelection();
+        renderCopyPreview();
+        document.getElementById('copyModeHint').textContent = '已完成選取，可按下「複製」按鈕。';
+    }
+}
+
+function clearCopySelectionClasses() {
+    document.querySelectorAll('.excel-preview-table td.copy-selected, .excel-preview-table td.copy-anchor').forEach(el => {
+        el.classList.remove('copy-selected', 'copy-anchor');
+    });
+}
+
+function buildCopySelection() {
+    clearCopySelectionClasses();
+    copySelectedCells = [];
+
+    if (!copyAnchor || !copyEnd) return;
+
+    // 取得姓名順序範圍
+    let startNameIdx = sortedNamesGlobal.indexOf(copyAnchor.name);
+    let endNameIdx = sortedNamesGlobal.indexOf(copyEnd.name);
+    if (startNameIdx === -1 || endNameIdx === -1) return;
+    if (startNameIdx > endNameIdx) {
+        let tmp = startNameIdx; startNameIdx = endNameIdx; endNameIdx = tmp;
+    }
+
+    // 取得日期範圍
+    let startDateIdx = allDates.indexOf(copyAnchor.date);
+    let endDateIdx = allDates.indexOf(copyEnd.date);
+    if (startDateIdx === -1 || endDateIdx === -1) return;
+    if (startDateIdx > endDateIdx) {
+        let tmp = startDateIdx; startDateIdx = endDateIdx; endDateIdx = tmp;
+    }
+
+    for (let ni = startNameIdx; ni <= endNameIdx; ni++) {
+        let pName = sortedNamesGlobal[ni];
+        for (let di = startDateIdx; di <= endDateIdx; di++) {
+            let col = dateCols[di];
+            copySelectedCells.push({ name: pName, col: col, date: allDates[di] });
+            // 在畫面上標記
+            document.querySelectorAll(`td[data-name="${CSS.escape(pName)}"][data-col="${col}"]`).forEach(td => {
+                if (!td.classList.contains('copy-anchor')) {
+                    td.classList.add('copy-selected');
+                }
+            });
+        }
+    }
+    // 確保 anchor 仍標記
+    document.querySelectorAll(`td.copy-anchor`).forEach(el => el.classList.remove('copy-anchor'));
+    let anchorCells = document.querySelectorAll(`td[data-name="${CSS.escape(copyAnchor.name)}"][data-col="${copyAnchor.col}"]`);
+    anchorCells.forEach(td => td.classList.add('copy-anchor'));
+}
+
+function renderCopyPreview() {
+    if (copySelectedCells.length === 0) {
+        document.getElementById('copyPreviewBox').style.display = 'none';
+        return;
+    }
+
+    let lines = [];
+    let headerLine = ['姓名'].concat(copySelectedCells.filter(c => c.name === copyAnchor.name).map(c => c.date + '日'));
+    lines.push(headerLine.join('\t'));
+
+    // 以姓名分組
+    let grouped = {};
+    copySelectedCells.forEach(c => {
+        if (!grouped[c.name]) grouped[c.name] = [];
+        grouped[c.name].push(c);
+    });
+
+    for (let pName of Object.keys(grouped)) {
+        let rowIdx = personNameToRowIndex[pName];
+        let vals = [pName];
+        grouped[pName].forEach(c => {
+            let v = String(rawRows[rowIdx][c.col] === undefined || rawRows[rowIdx][c.col] === null ? '' : rawRows[rowIdx][c.col]).trim();
+            vals.push(v);
+        });
+        lines.push(vals.join('\t'));
+    }
+
+    let previewText = lines.join('\n');
+    document.getElementById('copyPreviewContent').textContent = previewText;
+    document.getElementById('copyPreviewMeta').textContent =
+        `範圍：${Object.keys(grouped).length} 人 × ${grouped[Object.keys(grouped)[0]].length} 天，共 ${copySelectedCells.length} 格。`;
+
+    document.getElementById('copyPreviewBox').style.display = 'block';
+}
+
+function toggleCopyMode() {
+    copyModeActive = !copyModeActive;
+    const btn = document.getElementById('toggleCopyModeBtn');
+    const hint = document.getElementById('copyModeHint');
+    if (copyModeActive) {
+        btn.innerHTML = '<i class="bi bi-x-circle"></i> 關閉複製模式';
+        btn.classList.remove('btn-outline-primary');
+        btn.classList.add('btn-danger');
+        hint.style.display = 'inline';
+        hint.textContent = '請點擊起始儲存格，再點擊結束儲存格。';
+        // 若之前有選取，先清除
+        resetCopySelection();
+    } else {
+        btn.innerHTML = '<i class="bi bi-clipboard"></i> 開啟複製模式';
+        btn.classList.remove('btn-danger');
+        btn.classList.add('btn-outline-primary');
+        hint.style.display = 'none';
+        resetCopySelection();
+    }
+}
+
+function resetCopySelection() {
+    copyAnchor = null;
+    copyEnd = null;
+    copySelectedCells = [];
+    clearCopySelectionClasses();
+    document.getElementById('copyPreviewBox').style.display = 'none';
+    document.getElementById('resetCopyBtn').style.display = 'none';
+    document.getElementById('copyModeHint').textContent = '請點擊起始儲存格，再點擊結束儲存格。';
+}
+
+function copySelectedContentToClipboard() {
+    if (copySelectedCells.length === 0) { alert('尚未選取任何範圍'); return; }
+    let previewText = document.getElementById('copyPreviewContent').textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(previewText).then(() => {
+            showCopyNotification();
+        }).catch(() => {
+            fallbackCopy(previewText);
+        });
+    } else {
+        fallbackCopy(previewText);
+    }
+}
+
+function fallbackCopy(text) {
+    let ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showCopyNotification(); } catch (e) { alert('複製失敗'); }
+    document.body.removeChild(ta);
+}
+
+function showCopyNotification() {
+    let noti = document.getElementById('copyNotification');
+    noti.classList.add('show');
+    setTimeout(() => noti.classList.remove('show'), 2000);
 }
 
 /* ===================== 下載 Excel ===================== */
@@ -766,11 +1101,21 @@ document.addEventListener('DOMContentLoaded', () => {
             personNameToRowIndex = {};
             sortedNamesGlobal = [];
             globalSpecialCells.clear();
+            empNoByName = {};
+            empNoColIndex = -1;
             currentSinglePerson = null;
+            copyModeActive = false;
+            copyAnchor = null;
+            copyEnd = null;
+            copySelectedCells = [];
             document.getElementById('resultSection').style.display = 'none';
             document.getElementById('gridContainer').innerHTML = '';
             document.getElementById('singleGridContainer').innerHTML = '';
             document.getElementById('monthTitleBar').style.display = 'none';
+            document.getElementById('empInfoBar').style.display = 'none';
+            document.getElementById('personSelectBar').style.display = 'none';
+            document.getElementById('copyControls').style.display = 'none';
+            document.getElementById('copyPreviewBox').style.display = 'none';
             expandUpload();
         }
     };
@@ -779,6 +1124,45 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('backToMultiBtn').onclick = backToMulti;
     document.getElementById('prevPersonBtn').onclick = () => goToAdjacentPerson(-1);
     document.getElementById('nextPersonBtn').onclick = () => goToAdjacentPerson(1);
+
+    // 下拉選單切換
+    document.getElementById('personSelect').addEventListener('change', function() {
+        const name = this.value;
+        if (name) {
+            openSinglePersonView(name);
+        } else {
+            backToMulti();
+        }
+    });
+
+    // 複製功能
+    document.getElementById('toggleCopyModeBtn').onclick = toggleCopyMode;
+    document.getElementById('resetCopyBtn').onclick = resetCopySelection;
+
+    // 新增複製按鈕到複製控制列
+    let copyBtn = document.createElement('button');
+    copyBtn.className = 'btn btn-success btn-sm';
+    copyBtn.innerHTML = '<i class="bi bi-clipboard-check"></i> 複製已選內容';
+    copyBtn.style.display = 'none';
+    copyBtn.id = 'copySelectedBtn';
+    copyBtn.onclick = copySelectedContentToClipboard;
+    document.getElementById('copyControls').appendChild(copyBtn);
+
+    // 在 renderCopyPreview 顯示複製按鈕
+    const originalRenderCopyPreview = renderCopyPreview;
+    renderCopyPreview = function() {
+        originalRenderCopyPreview();
+        let btn = document.getElementById('copySelectedBtn');
+        if (btn) btn.style.display = copySelectedCells.length > 0 ? 'inline-block' : 'none';
+    };
+
+    // 在 resetCopySelection 隱藏複製按鈕
+    const originalResetCopySelection = resetCopySelection;
+    resetCopySelection = function() {
+        originalResetCopySelection();
+        let btn = document.getElementById('copySelectedBtn');
+        if (btn) btn.style.display = 'none';
+    };
 });
 </script>
 </body>
