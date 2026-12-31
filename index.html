@@ -114,7 +114,8 @@
         • <strong>前一天為 K5 或 K6，隔天遇 A、福、L</strong> → 隔天那格以<strong>淺紫色背景</strong>標示（滑鼠移入顯示原班表）。<br>
         • <strong>點擊人名</strong> → 單獨放大該人員班表，可切換上一個／下一個人名。<br>
         • <strong>下拉選單</strong>：可直接選擇人名，快速切換單人放大檢視。<br>
-        • <strong>一鍵全部複製</strong>：點選「全部複製」按鈕，可將所有員工完整資料（員工號、姓名、年份、月份、1～31號）以 TSV 格式複製到剪貼簿，並在最下方預覽。<br>
+        • <strong>一鍵全部複製</strong>：點選「全部複製」按鈕，可將所有員工完整資料（員工號、姓名、年份、月份、1～31號，且已套用特殊規則轉換）以 TSV 格式複製到剪貼簿，並在最下方預覽。<br>
+        • <strong>下載完整資料 Excel</strong>：點選「下載完整資料」按鈕，可下載包含員工號、姓名、年份、月份、日期與每日班別的完整 Excel 檔。<br>
         • <strong>第 10 個姓名之後</strong>：若第一天為 K5 或 K6，則該員下方以紅色粗線區隔（只會有一條）。<br>
         • 所有文字顏色為黑色。
     </div>
@@ -148,6 +149,7 @@
         <div class="toolbar">
             <button class="btn btn-outline-secondary" id="reuploadBtn"><i class="bi bi-arrow-clockwise"></i> 重新上載</button>
             <button class="btn btn-success" id="downloadExcelBtn"><i class="bi bi-file-earmark-excel"></i> 下載編輯後 Excel</button>
+            <button class="btn btn-info text-white" id="downloadFullBtn"><i class="bi bi-download"></i> 下載完整資料 Excel</button>
             <button class="btn btn-outline-danger" id="clearStorageBtn"><i class="bi bi-trash"></i> 清除畫面</button>
         </div>
 
@@ -174,7 +176,7 @@
         <!-- 一鍵全部複製 -->
         <div class="copy-controls" id="copyControls" style="display:none;">
             <button class="btn btn-success" id="copyAllBtn"><i class="bi bi-clipboard-check"></i> 全部複製（所有員工完整資料）</button>
-            <span class="text-muted" style="font-size:0.82rem;">點選後會將所有員工的員工號、姓名、年份、月份、1～31號完整資料複製到剪貼簿，並在最下方預覽。</span>
+            <span class="text-muted" style="font-size:0.82rem;">點選後會將所有員工的員工號、姓名、年份、月份、1～31號完整資料（已套用特殊規則轉換）複製到剪貼簿，並在最下方預覽。</span>
         </div>
 
         <!-- 多人總表 -->
@@ -777,7 +779,7 @@ function recalcPurpleFlags() {
     }
 }
 
-/* ===================== 一鍵全部複製 ===================== */
+/* ===================== 一鍵全部複製（使用轉換後資料） ===================== */
 function buildAllCopyText() {
     if (!rawRows.length || !sortedNamesGlobal.length) return '';
 
@@ -787,7 +789,7 @@ function buildAllCopyText() {
     allDates.forEach(d => header.push(d + '號'));
     lines.push(header.join('\t'));
 
-    // 每位員工資料列
+    // 每位員工資料列（使用 rawRows 中已轉換的資料）
     for (let name of sortedNamesGlobal) {
         let r = personNameToRowIndex[name];
         if (r === undefined) continue;
@@ -847,7 +849,56 @@ function showCopyNotification() {
     setTimeout(() => noti.classList.remove('show'), 2000);
 }
 
-/* ===================== 下載 Excel ===================== */
+/* ===================== 下載完整資料 Excel ===================== */
+function downloadFullExcel() {
+    if (!rawRows.length || !sortedNamesGlobal.length) { alert('沒有資料可下載'); return; }
+
+    // 建立完整資料的二維陣列
+    let data = [];
+
+    // 標題列：員工號、姓名、年份、月份、1～31號
+    let header = ['員工號', '姓名', '年份', '月份'];
+    allDates.forEach(d => header.push(d + '號'));
+    data.push(header);
+
+    // 每位員工一列（使用 rawRows 中已轉換的資料）
+    for (let name of sortedNamesGlobal) {
+        let r = personNameToRowIndex[name];
+        if (r === undefined) continue;
+        let rowVals = [
+            empNoByName[name] || '',
+            name,
+            String(scheduleYear),
+            String(scheduleMonth).padStart(2, '0')
+        ];
+        for (let i = 0; i < dateCols.length; i++) {
+            let col = dateCols[i];
+            let v = String(rawRows[r][col] === undefined || rawRows[r][col] === null ? '' : rawRows[r][col]).trim();
+            rowVals.push(v);
+        }
+        data.push(rowVals);
+    }
+
+    const ws = XLSX.utils.aoa_to_sheet(data);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, '完整班表資料');
+
+    const wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+    const blob = new Blob([wbout], { type: 'application/octet-stream' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    let outName = `完整班表資料_${scheduleYear}年${String(scheduleMonth).padStart(2, '0')}月.xlsx`;
+    link.download = outName;
+    link.click();
+    URL.revokeObjectURL(link.href);
+
+    let noti = document.getElementById('downloadNotification');
+    noti.innerHTML = '<i class="bi bi-check-circle"></i> 已下載完整資料';
+    noti.classList.add('show');
+    setTimeout(() => noti.classList.remove('show'), 2000);
+}
+
+/* ===================== 下載 Excel（原始格式） ===================== */
 function downloadExcel() {
     if (!rawRows.length) { alert('沒有資料可下載'); return; }
 
@@ -967,6 +1018,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     document.getElementById('downloadExcelBtn').onclick = downloadExcel;
+    document.getElementById('downloadFullBtn').onclick = downloadFullExcel;
     document.getElementById('backToMultiBtn').onclick = backToMulti;
     document.getElementById('prevPersonBtn').onclick = () => goToAdjacentPerson(-1);
     document.getElementById('nextPersonBtn').onclick = () => goToAdjacentPerson(1);
